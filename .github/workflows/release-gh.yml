@@ -1,0 +1,56 @@
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      publish_target:
+        description: Preview release notes or publish a GitHub Release from a tag
+        default: dry-run
+        required: true
+        type: choice
+        options:
+          - dry-run
+          - github-release
+
+jobs:
+  github-release:
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    env:
+      RELEASE_INTRO: |
+        GitHub's source archives omit the `ext/ndtbl` submodule. To build this version, clone it with its dependencies:
+
+        ```sh
+        git clone --recurse-submodules --branch "${{ github.ref_name }}" https://github.com/${{ github.repository }}.git
+        ```
+    steps:
+      - name: Require a tag for a manual release
+        if: inputs.publish_target == 'github-release' && github.ref_type != 'tag'
+        run: |
+          echo "::error::Select a tag to publish a GitHub Release. Choose dry-run for branches."
+          exit 1
+
+      - name: Preview release notes
+        if: inputs.publish_target == 'dry-run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            tag="v0.0.0-preview-$GITHUB_SHA"
+          fi
+          printf '## Release preview for %s\n\n%s\n' "$tag" "$RELEASE_INTRO" >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            --method POST -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" \
+            --jq '.body' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.publish_target == 'github-release')
+        uses: softprops/action-gh-release@v3.0.5
+        with:
+          generate_release_notes: true
+          body: ${{ env.RELEASE_INTRO }}
