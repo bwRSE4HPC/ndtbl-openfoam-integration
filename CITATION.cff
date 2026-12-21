@@ -24,6 +24,13 @@ keywords:
   - "memory mapping"
   - "research software"
 version: "0.0.1"
-date-released: "2026-04-01"
+date-released: "2026-12-21"
 license: GPL-3.0-or-later
 repository-code: https://github.com/bwrse4hpc/ndtbl-openfoam-integration
+identifiers:
+  - description: This is the collection of archived snapshots of all versions of ndtbl
+    type: doi
+    value: "10.5281/zenodo.25487456"
+  - description: This is the archived snapshot of version 0.0.1 of ndtbl
+    type: doi
+    value: "10.5281/zenodo.25487457"
