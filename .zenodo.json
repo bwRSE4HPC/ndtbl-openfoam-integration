@@ -1,0 +1,43 @@
+{
+  "access_right": "open",
+  "communities": [
+    {
+      "identifier": "bwrse4hpc"
+    }
+  ],
+  "creators": [
+    {
+      "name": "Müller, Hagen",
+      "orcid": "0000-0001-5991-4454",
+      "affiliation":
+        "Technical University of Applied Sciences Mannheim, Germany"
+    },
+    {
+      "name": "Hiestermann, Marian",
+      "orcid": "0009-0002-0437-0001",
+      "affiliation":
+        "MTU Aero Engines AG, Munich, Germany"
+    },
+    {
+      "name": "Isensee, Thomas",
+      "orcid": "0000-0002-7242-4529",
+      "affiliation":
+        "Scientific Software Center (SSC), Interdisciplinary Center for Scientific Computing (IWR), Heidelberg University, Germany"
+    }
+  ],
+  "description": "ndtbl-openfoam-integration demonstrates how to use ndtbl for multidimensional table lookup in OpenFOAM combustion simulations. The benchmark application evaluates synthetic flamelet-generated manifold (FGM) tables in an OpenFOAM time loop. Researchers can compare initialization time, lookup time, and memory use for heap-loaded and memory-mapped tables.",
+  "keywords": [
+    "scientific software"
+  ],
+  "language": "eng",
+  "license": "gpl-3.0-or-later",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/bwRSE4HPC/ndtbl-openfoam-integration",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ],
+  "title": "ndtbl-openfoam-integration",
+  "upload_type": "software"
+}
