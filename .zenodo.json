@@ -31,13 +31,6 @@
   ],
   "language": "eng",
   "license": "gpl-3.0-or-later",
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/bwRSE4HPC/ndtbl-openfoam-integration",
-      "relation": "isDerivedFrom",
-      "resource_type": "software"
-    }
-  ],
   "title": "ndtbl-openfoam-integration",
   "upload_type": "software"
 }
